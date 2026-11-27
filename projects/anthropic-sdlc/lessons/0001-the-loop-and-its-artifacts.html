@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1: The loop and its artifacts</title>
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<p class="kicker">Anthropic AI-native SDLC · Lesson 1 · about 5 minutes</p>
+<h1>The loop, and the file each stage hands on</h1>
+
+<div class="win"><strong>Your win today:</strong> say in one breath why the playbook is a loop, and name the first three files in it: <code>intent.md</code>, <code>spec.md</code>, <code>plan.md</code>.</div>
+
+<h2>1. The problem the playbook starts from</h2>
+<p>The playbook's opening claim is that <em>code is no longer the bottleneck</em>. AI writes code fast. What still moves at human speed is deciding what to build, reviewing, testing and deploying, and controls built for human-written code no longer keep up
+(<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">Anthropic, "The AI-native SDLC playbook"</a>).</p>
+<p>PM translation: the slow part used to be engineering capacity. Now it is clarity of intent and quality of review.</p>
+
+<h2>2. Line becomes loop</h2>
+<p>The old SDLC is a line: requirements, build, test, ship. The playbook has six stages: <strong>Plan, Design, Build, Test, Deploy, Maintain</strong>. They are non-linear. Each stage commits a file to version control (git), and the next stage reads it. An accepted file triggers the next stage. Maintenance findings can write a new <code>intent.md</code>, which restarts the loop. Git history becomes the audit trail.</p>
+
+<h2>3. The first three files</h2>
+<table>
+<tr><th>Stage</th><th>File</th><th>What it is, in plain words</th></tr>
+<tr><td>Plan</td><td><code>intent.md</code></td><td>A rough spec from a brainstorm with Claude: problem, outcome, users, constraints, open questions. The product owner reviews it.</td></tr>
+<tr><td>Design</td><td><code>spec.md</code></td><td>Requirements and design built from the accepted intent, shaped by company rules (brand, security, compliance, UX).</td></tr>
+<tr><td>Build</td><td><code>plan.md</code></td><td>The approved implementation plan: files, order of work, risks. It is written before any code, and later checked against the actual change in review.</td></tr>
+</table>
+<p>Stages 4 to 6 (Test, Deploy, Maintain) come in later lessons. Words you meet here are in the <a href="../reference/glossary.html">glossary</a>.</p>
+
+<h2>4. Check yourself (no peeking)</h2>
+<div class="quiz" data-why="Faster code just moves the slow part elsewhere.">
+<p>1. According to the playbook, what is no longer the bottleneck?</p>
+<button data-ok>Writing the code itself</button>
+<button>Reviewing the pull requests</button>
+<button>Deciding what to build</button>
+<button>Deploying changes to production</button>
+<div class="fb"></div></div>
+
+<div class="quiz" data-why="Plan commits intent.md; Design turns it into spec.md; Build plan.md.">
+<p>2. Which file does the Plan stage commit?</p>
+<button>spec.md</button>
+<button>plan.md</button>
+<button data-ok>intent.md</button>
+<button>CLAUDE.md</button>
+<div class="fb"></div></div>
+
+<div class="quiz" data-why="That chaining is what makes it a loop, not a pipeline.">
+<p>3. What turns the SDLC from a line into a loop?</p>
+<button>Managers manually approve every single stage today</button>
+<button data-ok>Each accepted artifact triggers the next stage</button>
+<button>Weekly planning meetings restart the cycle again</button>
+<button>Engineers rewrite the spec every single sprint</button>
+<div class="fb"></div></div>
+<p style="font-size:.85rem;color:var(--muted)">Stuck? Re-read the playbook sections "Code is no longer the bottleneck" and "What is an AI-native SDLC?".</p>
+
+<h2>5. Read this next</h2>
+<p><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">The AI-native SDLC playbook</a> (Louis Claxton, Anthropic, 21 Aug 2026). Only read "Code is no longer the bottleneck" and "What is an AI-native SDLC?" today. That is about 5 minutes.</p>
+
+<p><em>Remember: your teacher is the agent in this session. Ask it anything unclear, for example "how would I say this to a CTO?"</em></p>
+<nav><a href="../reference/glossary.html">Glossary</a></nav>
+<script src="../assets/quiz.js"></script>
+</body></html>
