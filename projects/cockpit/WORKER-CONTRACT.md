@@ -1,0 +1,26 @@
+# Worker contract
+
+The board (Cockpit) is the source of truth. Workers read and write its database. Field names below are exact.
+
+## Read before every run
+- `projects/<id>`: `context` (the project's CLAUDE.md), `standards`, `workdir`.
+- `lessons` where `project` matches and `on` is true.
+- `skills` where `installed` is true and the worker's agent id is in `agents`: inject `content`.
+- `agents/<id>`: `model`, `budgetUsd`, `spentUsd`, `paused`. Do not start work for a paused agent or one over budget.
+
+## Builder loop
+- Pick items with `stage = building` and `loop.state = queued`, highest priority first, respecting `blockedBy`.
+- Run `claude -p "/goal <loop.goal>"` in the project's `workdir`; use `loop.mode = endless` to drop the turn cap.
+- While running write `loop.state = running`, `loop.turns`, `loop.costUsd`, `loop.agent`, `loop.model`.
+- Stop when `loop.state = stop_requested`.
+- On finish write `loop.state` (met, capped, impossible, needs_you), `loop.reason`, and `output.summary`, `output.files[]`, `output.excerpt` (first ~4,000 characters of the main file), `output.at`. If met, set `stage = verify` and `verify.state = requested`.
+- Append a run record to `runs`: `{agent, item, project, epic, model, kind: "build", costUsd, tokens, skills[], at}`.
+
+## Verifier
+- Pick items with `stage = verify` and `verify.state = requested`.
+- Open a NEW session (never the builder's). Check every line of `spec.doneWhen` with quoted evidence. Change no files.
+- Write `verify.report`, `verify.state = passed | failed`. If passed set `stage = checking`.
+- Append a `runs` record with `kind: "verify"`.
+
+## Budgets
+- After each run add the cost to `agents/<id>.spentUsd`. If it reaches `budgetUsd`, set `paused = true` and stop.
