@@ -23,8 +23,9 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 
 ## Verifier
 - Pick items with `stage = verify` and `verify.state = requested`.
+- Who checks: Sven (`vera`, Sonnet) for level 1–3 items; Opal (`opal`, Opus) for level 4 items. Run the check with that agent's `modelId`.
 - Open a NEW session (never the builder's). Check every line of `spec.doneWhen` with quoted evidence. Change no files.
-- If a check needs Reinhard's judgement (taste, a choice only he can make), write `ask` the same way as a builder (`from: vera`) and set `verify.state = needs_you`. His answer sets it back to `requested`; carry on with `answer.value` and `answer.note`.
+- If a check needs Reinhard's judgement (taste, a choice only he can make), write `ask` the same way as a builder (`from: vera` or `from: opal`) and set `verify.state = needs_you`. His answer sets it back to `requested`; carry on with `answer.value` and `answer.note`.
 - Write `verify.report`, `verify.state = passed | failed`. If passed set `stage = checking`.
 - Append a `runs` record with `kind: "verify"`.
 
