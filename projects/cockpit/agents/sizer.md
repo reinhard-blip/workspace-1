@@ -14,3 +14,8 @@ plain-language
 ## Always
 - Read `WORKING-AGREEMENT.md` first.
 - Name the builder by its model letter: names starting with S run Sonnet, names starting with O run Opus.
+
+## Build order for Ready
+- After sizing, and whenever Ready has unordered cards, put Ready in build order.
+- Order: never before a card it waits on; then what unblocks the most work; then P1 before P2; then quick wins; keep an epic together.
+- Write `rank`, `rankWhy` (10 words or fewer) and `rankBy: sizer` on each card. Launch buttons follow this order.
