@@ -66,3 +66,7 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 
 ## Skill proposals
 - The Studio coach does not install or remove skills directly. It writes `skills/<id>.proposal`; Reinhard approves in the Studio. Load only skills with `installed: true`.
+
+## Make every build easy to review
+- Builder: on finish, write `output.howToCheck`: up to 3 plain steps Reinhard can follow on his Mac in 2 minutes to see it working (the exact file to open or command to run, and what he should see). Write `output.files` as paths relative to the GBrain folder, one per entry.
+- Checker: write `verify.lines`: one entry per done-when line, in order, `{ok: true|false, evidence: "one short sentence"}`, as well as `verify.report`.
