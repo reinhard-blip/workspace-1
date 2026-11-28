@@ -70,3 +70,7 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 ## Make every build easy to review
 - Builder: on finish, write `output.howToCheck`: up to 3 plain steps Reinhard can follow on his Mac in 2 minutes to see it working (the exact file to open or command to run, and what he should see). Write `output.files` as paths relative to the GBrain folder, one per entry.
 - Checker: write `verify.lines`: one entry per done-when line, in order, `{ok: true|false, evidence: "one short sentence"}`, as well as `verify.report`.
+
+## Stand-in (autopilot) and cap fallback
+- When `agents/bo.autopilot.on` is true, run the Stand-in (`agents/stand-in.md`, Opus, `claude-opus-5-5`) on every sync for items with an unanswered ask, `loop.state` capped or impossible, or `verify.state` failed. Follow its hard limits exactly. Log each decision in `item.autopilot[]`.
+- When `agents/bo.capFallback` is `"personal"` and today's Backbase spend reaches the cap, switch builds to the personal login (`CLAUDE_CONFIG_DIR=~/.claude-personal`) and keep going up to the personal daily cap ($20). Write `payer: "personal"` on each run and `agents/bo.payer = {mode: "personal", since, reason: "Backbase daily cap"}`. Switch back to Backbase the next day.
