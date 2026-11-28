@@ -6,7 +6,7 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - `projects/<id>`: `context` (the project's CLAUDE.md), `standards`, `workdir`.
 - `lessons` where `project` matches and `on` is true.
 - `skills` where `installed` is true and the worker's agent id is in `agents`: inject `content`.
-- `agents/<id>`: `model`, `budgetUsd`, `spentUsd`, `paused`. Do not start work for a paused agent or one over budget.
+- `agents/<id>`: `model`, `modelId`, `effort`, `budgetUsd`, `spentUsd`, `paused`. Run each agent with `--model <modelId>` at its `effort`. Do not start work for a paused agent or one over budget.
 
 ## Builder loop
 - Pick items with `stage = building` and `loop.state = queued`, highest priority first, respecting `blockedBy`.
