@@ -27,7 +27,7 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - Append a `runs` record with `kind: "verify"`.
 
 ## Budgets
-- After each run add the cost to `agents/<id>.spentUsd`. If it reaches `budgetUsd`, set `paused = true` and stop.
+- After each run add the cost to `agents/<id>.spentUsd`. Budgets are per week (Monday to Sunday). If this week's spend reaches `budgetUsd`, stop building for that agent until Monday or until Reinhard raises it.
 
 ## Nightly
 - At 02:00 run `LEARNING-PASS.md`: the learning pass (Stan, Shay, Emma) and the web research for skills.
