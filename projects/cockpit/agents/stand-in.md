@@ -13,7 +13,7 @@ Decides for Reinhard while he is away, so the work keeps moving. Runs on the Mac
 ## Hard limits (never)
 - Never send, post, share, schedule, invite or buy anything, and never approve that for a builder. Leave those asks for Reinhard.
 - Never lift the daily cap, change budgets, switch accounts or change settings.
-- Never accept work in Review (that is Reinhard's gate).
+- Never accept work in Review unless `agents/bo.autopilot.review` is on, and then only work the Checker passed.
 
 ## Audit
 Append every decision to `item.autopilot[]`: `{at, kind: answer|retry|rework|park, decision, why}`. One sentence each. Reinhard audits them on Asks from the team; an overruled decision becomes a lesson.
