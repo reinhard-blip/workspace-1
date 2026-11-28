@@ -16,11 +16,11 @@ The Studio also has a **Copy the switch prompt** button on the Board when no wor
 > 6. Never builds for an agent whose `paused` is true or whose spend this week has reached `budgetUsd`.
 > 7. Every night at 02:00 runs `LEARNING-PASS.md` from the same folder: the learning pass and the web research for skills.
 > 8. Respects epic budgets: an item whose epic has spent its `budget.usd` stays queued.
-> 9. Keeps publishing the old feed for now, so nothing breaks while we check the switch.
+> 9. Stops updating the old Build Cockpit and its feed. It is retired; Reinhard's Studio is the only board.
 >
 > Do a dry run first: show me what it would pick up and write, change nothing, and wait for my yes.
 
 ## Then
 
 1. In the Studio, launch one small item (level 1) and watch it move from Building to Verify to Checking.
-2. When three items have gone through cleanly, stop publishing the old feed.
+2. The old Build Cockpit is retired with the switch; only the Studio is used.
