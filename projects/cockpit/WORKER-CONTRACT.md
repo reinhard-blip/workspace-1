@@ -57,3 +57,12 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - The worker is now called the **Dispatcher**. Agents are named by job with their model letter, e.g. Builder 1 (S), Checker (S), Studio coach (O). Ids in the database (`ada`, `vera`, …) are unchanged.
 - Skills apply by role: a skill applies to an agent when `skills/<id>.installed` is true and its `roles` include the agent's `role` (or `agents` includes its id). Load those into each build.
 - Every build and check reports which skills it actually applied: write `runs/<id>.skillsUsed` (ids) and `output.skillsUsed`. Write `[]` when none were used. The Studio coach compares pass rates with and without each skill and removes skills that are loaded but never used.
+
+## Usage limit: switch to personal
+- When a Backbase build fails because of a usage or rate limit, stop starting Backbase builds and write `agents/bo.limitHit = {account: "backbase", at, resetAt (if known), message}`.
+- The Studio shows Reinhard a banner. **Switch to personal** sets `agents/bo.payer = {mode: "personal", since}`: run the next builds with `CLAUDE_CONFIG_DIR=~/.claude-personal claude -p` and write `payer: "personal"` on each run. Personal spend has its own daily cap ($20).
+- **Back to Backbase** sets `payer.mode = "backbase"`. **Wait for reset** sets `limitHit.resolved = "wait"`: start nothing until the limit resets, then clear `limitHit`.
+- Never switch accounts without that click.
+
+## Skill proposals
+- The Studio coach does not install or remove skills directly. It writes `skills/<id>.proposal`; Reinhard approves in the Studio. Load only skills with `installed: true`.
