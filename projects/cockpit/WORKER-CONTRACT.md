@@ -82,3 +82,9 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - `autopilot.launch`: everything in Ready is launched in `rank` order. The Studio does this when open. When the Studio has not been seen for 10 minutes, the Dispatcher launches Ready items itself: `stage = building`, `loop = {agent: sizing.worker or a builder whose levels fit, cap from settings/levels overrides or the level default, state: "queued" (or "waiting" if blockers are open), goal: title + spec.outcome + spec.doneWhen as checks + spec.constraints + spec.plan}`.
 - Attachments: `item.attachments[]` holds `{id, name, type, excerpt}`. Download each file from the Studio by its asset id before building, and pass it to the builder.
 - Spikes: `item.kind = "spike"` means research only. The builder writes `spikes/<id>.md` (answer, options, recommendation, sources) and changes nothing else.
+
+## Board controls (Board is the control page)
+- New switches in `agents/bo.autopilot`: `pull` (keep 3 ideas in Refine), `retest` (a failed test goes back to Building with the Checker's report, at most twice per card), `archive` (cards done for 3 days are archived with `item.retro`). Do the same when the Studio is closed.
+- Archived cards keep `retro = {built, costUsd, turns, rework, checker, asks, standin, level, demo}`. The Extractor reads retros in the nightly learning pass.
+- Specs now have a "How to demo it" field (`spec.demo`). Builders turn it into `output.howToCheck`.
+- Project ideas: when `projects/<id>.ideasResearch.requestedAt` is newer than the last web pass, search the web for features that fit the project (general topics only, no client or people names) and append up to 5 ideas to `projects/<id>.ideas[]` as `{id, title, outline, why, effort 1-3, impact 1-3, source: "web", url, at}`.
