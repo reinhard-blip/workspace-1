@@ -28,3 +28,12 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 
 ## Budgets
 - After each run add the cost to `agents/<id>.spentUsd`. If it reaches `budgetUsd`, set `paused = true` and stop.
+
+## Nightly
+- At 02:00 run `LEARNING-PASS.md`: the learning pass (Stan, Shay, Emma) and the web research for skills.
+
+## Epic budgets
+- Do not start an item when its epic's `budget.usd` is set and the epic's spend has reached it. Leave it queued and say so in `loop.reason`.
+
+## Names
+- Agent names start with their model's letter: S for Sonnet, O for Opus.
