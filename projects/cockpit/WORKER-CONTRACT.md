@@ -88,3 +88,4 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - Archived cards keep `retro = {built, costUsd, turns, rework, checker, asks, standin, level, demo}`. The Extractor reads retros in the nightly learning pass.
 - Specs now have a "How to demo it" field (`spec.demo`). Builders turn it into `output.howToCheck`.
 - Project ideas: when `projects/<id>.ideasResearch.requestedAt` is newer than the last web pass, search the web for features that fit the project (general topics only, no client or people names) and append up to 5 ideas to `projects/<id>.ideas[]` as `{id, title, outline, why, effort 1-3, impact 1-3, source: "web", url, at}`.
+- Spikes are never auto-reviewed: with `autopilot.review` on, skip every item with `kind = "spike"` in `checking`. Reinhard always reviews spike findings himself.
