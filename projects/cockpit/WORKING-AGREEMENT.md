@@ -3,6 +3,7 @@
 How we work, for people and agents alike. Every agent reads this before it starts.
 
 ## Writing
+- The owner has ADHD: be crisp. One idea at a time, questions under 15 words, no walls of text, no examples unless asked.
 - Lead with the conclusion. The first line answers the question.
 - Plain words, short sentences. No jargon, no filler, no walls of bullets.
 - Name things the way the owner would, not the way the system stores them.
