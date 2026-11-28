@@ -14,7 +14,7 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 ## Builder loop
 - Items with `loop.state = waiting` start by themselves: when every item in `blockedBy` is done, set `loop.state = queued`.
 - Pick items with `stage = building` and `loop.state = queued`, highest priority first, respecting `blockedBy`.
-- Run `claude -p "/goal <loop.goal>"` in the project's `workdir`; use `loop.mode = endless` to drop the turn cap. Respect `loop.cap` (level 1: 5, level 2: 6, level 3: 15, level 4: 25 turns). Only P1 items are launched for now.
+- Run `claude -p "/goal <loop.goal>"` in the project's `workdir`; use `loop.mode = endless` to drop the turn cap. Respect `loop.cap` (level 1: 5, level 2: 6, level 3: 15, level 4: 25 turns). Run up to `agents/bo.slots` builds at once (default 5). Set `loop.state = running` when a build starts. As soon as a build finishes, start the next queued item in Studio order (`rank`), without waiting for the next 30-minute check.
 - While running write `loop.state = running`, `loop.turns`, `loop.costUsd`, `loop.agent`, `loop.model`.
 - Stop when `loop.state = stop_requested`.
 - When the builder needs Reinhard's input, write `ask` = `{headline (under 15 words), kind: yesno | choice, options, from: <agent id>, answered: false}` and set `loop.state = needs_you`. It shows in Asks from the team. When he answers, the Studio sets `loop.state` back to `queued`; carry on using `answer.value` and `answer.note`.
