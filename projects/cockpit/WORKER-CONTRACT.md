@@ -8,7 +8,11 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - `skills` where `installed` is true and the worker's agent id is in `agents`: inject `content`.
 - `agents/<id>`: `model`, `modelId`, `effort`, `budgetUsd`, `spentUsd`, `paused`. Run each agent with `--model <modelId>` at its `effort`. Do not start work for a paused agent or one over budget.
 
+## Heartbeat
+- At every check write `agents/bo.lastSeen` (ISO time). The Studio shows "No worker connected" when it is older than 45 minutes.
+
 ## Builder loop
+- Items with `loop.state = waiting` start by themselves: when every item in `blockedBy` is done, set `loop.state = queued`.
 - Pick items with `stage = building` and `loop.state = queued`, highest priority first, respecting `blockedBy`.
 - Run `claude -p "/goal <loop.goal>"` in the project's `workdir`; use `loop.mode = endless` to drop the turn cap.
 - While running write `loop.state = running`, `loop.turns`, `loop.costUsd`, `loop.agent`, `loop.model`.
