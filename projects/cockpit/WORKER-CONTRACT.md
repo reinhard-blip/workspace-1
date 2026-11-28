@@ -37,3 +37,9 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 
 ## Names
 - Agent names start with their model's letter: S for Sonnet, O for Opus.
+
+## Gated builders
+- An agent with `gated: true` (Finn, Fable 5.2) only builds an item when that item has `allow.<agent id>` set. Reinhard sets it with the Allow button. Never pick a gated builder yourself.
+
+## Builders
+- Opus 5.5: Otto, Olive, Oscar. Sonnet 5.5: Sam, Sky, Sol. Fable 5.2: Finn (gated). The night build is retired; Otto is now a regular builder.
