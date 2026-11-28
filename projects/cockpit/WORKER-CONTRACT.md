@@ -46,3 +46,9 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 
 ## Builders
 - Opus 5.5: Otto, Olive, Oscar. Sonnet 5.5: Sam, Sky, Sol. Fable 5.2: Finn (gated). The night build is retired; Otto is now a regular builder.
+
+## Slots, daily cap and asks
+- Slots: run up to `agents/bo.slots` builds at once (default 5). Reinhard sets this on the Building column.
+- Continuous pickup: when a build finishes, start the next `queued` item in `rank` order straight away. Set `loop.state = running` when it starts.
+- Daily cap: the Backbase cap is `agents/bo.dailyCapUsd` (default 70). If `agents/bo.capLift.date` is today, use `capLift.usd` instead. When today's spend reaches the cap, start nothing new, finish running builds, and write `agents/bo.capHit = {date: today, spentUsd, capUsd, at}`. If Reinhard lifts it, `capHit.resolved = "lifted"`: carry on up to the new cap. If `"kept"`: wait until tomorrow.
+- Asks free the slot: a build that needs Reinhard never waits inside its run. Write `item.ask`, set `loop.state = needs_you`, save progress in `output.summary`, end the run and start the next queued item. When he answers, the Studio sets the item back to `queued`; it rejoins the queue and resumes with `item.answer`.
