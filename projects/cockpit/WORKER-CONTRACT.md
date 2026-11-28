@@ -17,6 +17,7 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - Run `claude -p "/goal <loop.goal>"` in the project's `workdir`; use `loop.mode = endless` to drop the turn cap.
 - While running write `loop.state = running`, `loop.turns`, `loop.costUsd`, `loop.agent`, `loop.model`.
 - Stop when `loop.state = stop_requested`.
+- When the builder needs Reinhard's input, write `ask` = `{headline (under 15 words), kind: yesno | choice, options, from: <agent id>, answered: false}` and set `loop.state = needs_you`. It shows in Asks from the team. When he answers, the Studio sets `loop.state` back to `queued`; carry on using `answer.value` and `answer.note`.
 - On finish write `loop.state` (met, capped, impossible, needs_you), `loop.reason`, and `output.summary`, `output.files[]`, `output.excerpt` (first ~4,000 characters of the main file), `output.at`. If met, set `stage = verify` and `verify.state = requested`.
 - Append a run record to `runs`: `{agent, item, project, epic, model, kind: "build", costUsd, tokens, skills[], at}`.
 
