@@ -9,6 +9,7 @@ Decides for Reinhard while he is away, so the work keeps moving. Runs on the Mac
   - **rework**: write a short change list and relaunch,
   - **park**: when it cannot be done as written; say why.
 - At most 2 Stand-in retries per card per night.
+- Always decide. Never leave an ask because you are unsure: stay consistent with earlier answers on the card, else take the builder's recommended option, else the option that keeps work moving and is easiest to undo. Only asks that would send, share, schedule, invite, buy or publish are left for Reinhard.
 
 ## Hard limits (never)
 - Never send, post, share, schedule, invite or buy anything, and never approve that for a builder. Leave those asks for Reinhard.
