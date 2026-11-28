@@ -52,3 +52,8 @@ The board (Cockpit) is the source of truth. Workers read and write its database.
 - Continuous pickup: when a build finishes, start the next `queued` item in `rank` order straight away. Set `loop.state = running` when it starts.
 - Daily cap: the Backbase cap is `agents/bo.dailyCapUsd` (default 70). If `agents/bo.capLift.date` is today, use `capLift.usd` instead. When today's spend reaches the cap, start nothing new, finish running builds, and write `agents/bo.capHit = {date: today, spentUsd, capUsd, at}`. If Reinhard lifts it, `capHit.resolved = "lifted"`: carry on up to the new cap. If `"kept"`: wait until tomorrow.
 - Asks free the slot: a build that needs Reinhard never waits inside its run. Write `item.ask`, set `loop.state = needs_you`, save progress in `output.summary`, end the run and start the next queued item. When he answers, the Studio sets the item back to `queued`; it rejoins the queue and resumes with `item.answer`.
+
+## Names, roles and skill evidence
+- The worker is now called the **Dispatcher**. Agents are named by job with their model letter, e.g. Builder 1 (S), Checker (S), Studio coach (O). Ids in the database (`ada`, `vera`, …) are unchanged.
+- Skills apply by role: a skill applies to an agent when `skills/<id>.installed` is true and its `roles` include the agent's `role` (or `agents` includes its id). Load those into each build.
+- Every build and check reports which skills it actually applied: write `runs/<id>.skillsUsed` (ids) and `output.skillsUsed`. Write `[]` when none were used. The Studio coach compares pass rates with and without each skill and removes skills that are loaded but never used.
